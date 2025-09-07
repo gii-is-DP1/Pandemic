@@ -1,0 +1,22 @@
+:root{
+    --main-red-color: #c42323;
+    --main-blue-color: #2333c4;
+    --main-green-color: #23c483;
+    --green-shadow-color: rgba(46, 229, 157, 0.4);
+    --blue-shadow-color: rgba(46, 92, 229, 0.4);
+    --red-shadow-color: rgba(229, 46, 46, 0.4);
+}
+
+@font-face {
+    font-family: 'Helvetica Neue';
+    src: url('frontend/src/static/fonts/HelveticaNeueBold.ttf');
+}
+
+@font-face {
+    font-family: 'Low Gun Screen';
+    src: url('frontend/src/static/fonts/lgsb.ttf');
+}
+
+* {
+    font-family: 'Helvetica Neue';
+}

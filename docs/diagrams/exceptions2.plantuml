@@ -1,0 +1,30 @@
+@startuml
+
+!theme toy
+top to bottom direction
+
+exception IllegalArgumentException
+Card --- IllegalArgumentException
+
+exception IllegalStateException
+Character --- IllegalStateException
+
+exception LobbyNotFoundException
+Game --- LobbyNotFoundException
+
+exception UserAlreadyInALobbyException
+Game --- UserAlreadyInALobbyException
+
+exception GameIsNotALobbyException
+Game --- GameIsNotALobbyException
+
+exception LobbyIsFullException
+Game --- LobbyIsFullException
+
+exception UserNotInTheLobbyException
+Game --- UserNotInTheLobbyException
+
+exception RuntimeException
+ChatMessage --- RuntimeException
+
+@enduml

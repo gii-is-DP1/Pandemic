@@ -1,0 +1,90 @@
+@startuml
+
+!theme toy
+left to right direction
+
+class Achievement {
+  + Achievement():
+  ~ metric: Metric
+  - description: String
+  - threshold: double
+  - users: Set<User>
+  - badgeImage: String
+  + equals(Object): boolean
+  + hashCode(): int
+   description: String
+   badgeImage: String
+   metric: Metric
+   actualDescription: String
+   users: Set<User>
+   threshold: double
+}
+class Authorities {
+  + Authorities():
+  ~ authority: String
+  + fromString(String): Authorities
+  + toValue(): String
+   authority: String
+}
+class FriendRequest {
+  + FriendRequest():
+  - receiver: User
+  - status: RequestStatus
+  - sender: User
+   receiver: User
+   sender: User
+   status: RequestStatus
+}
+class User {
+  + User():
+  ~ password: String
+  - achievements: Set<Achievement>
+  - receivedFriendRequests: Set<FriendRequest>
+  ~ authority: Authorities
+  ~ username: String
+  - sentFriendRequests: Set<FriendRequest>
+  - friends: List<User>
+  - loginCount: int
+  - characters: List<Character>
+  + hasAuthority(String): Boolean
+  + addCharacter(Character): void
+  + addFriend(User): void
+  + addReceivedFriendRequest(FriendRequest): void
+  + removeReceivedFriendRequest(FriendRequest): void
+  + removeFriend(User): void
+  + removeSentFriendRequest(FriendRequest): void
+  + hasAnyAuthority(String[]): Boolean
+  + addSentFriendRequest(FriendRequest): void
+   password: String
+   sentFriendRequests: Set<FriendRequest>
+   characters: List<Character>
+   achievements: Set<Achievement>
+   username: String
+   receivedFriendRequests: Set<FriendRequest>
+   authority: Authorities
+   friends: List<User>
+   loginCount: int
+}
+enum RequestStatus << enumeration >> {
+  + RequestStatus():
+  + values(): Pending, Accepted, Rejected
+  + valueOf(String): RequestStatus
+}
+enum Metric << enumeration >> {
+  + Metric():
+  + values(): Games_played, Victories, Total_playtime
+  + valueOf(String): Metric
+}
+
+User --> Achievement : achieves
+User --> User : friends
+User --> Character : plays as
+User --> FriendRequest : receives
+User --> FriendRequest : sends
+FriendRequest --> User : sent by
+FriendRequest --> User : received by
+FriendRequest --> RequestStatus : currently
+User -->"1" Authorities : has the permissions of
+Achievement --> Metric : of type
+
+@enduml

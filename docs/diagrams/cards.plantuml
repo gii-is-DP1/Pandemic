@@ -1,0 +1,93 @@
+@startuml
+
+!theme toy
+left to right direction
+
+class Card {
+  + Card():
+  - character: Character
+  - discarded: Boolean
+  - image: String
+  - back: String
+  - game: Game
+   character: Character
+   image: String
+   discarded: Boolean
+   game: Game
+   back: String
+}
+class GameCard {
+  + GameCard(String, String, Boolean, Type):
+  + GameCard():
+  - type: Type
+   type: Type
+}
+class CityCard {
+  + CityCard():
+  + CityCard(String, String, Boolean, Type, String, Integer, Colour):
+  - colour: Colour
+  - population: Integer
+  - name: String
+  + equals(Object): boolean
+  # canEqual(Object): boolean
+  + hashCode(): int
+   colour: Colour
+   name: String
+   population: Integer
+}
+class CrisisCard {
+  + CrisisCard():
+  + CrisisCard(String, String, Boolean, Type, String, Boolean):
+  - name: String
+  - active: Boolean
+  - description: String
+  + equals(Object): boolean
+  # canEqual(Object): boolean
+  + hashCode(): int
+   name: String
+   description: String
+   active: Boolean
+}
+class EpidemicCard {
+  + EpidemicCard():
+  + EpidemicCard(String, String, Boolean, Type, String):
+  - description: String
+  + equals(Object): boolean
+  # canEqual(Object): boolean
+  + hashCode(): int
+   description: String
+}
+class EventCard {
+  + EventCard():
+  + EventCard(String, String, Boolean, Type, String):
+  - description: String
+  + equals(Object): boolean
+  # canEqual(Object): boolean
+  + hashCode(): int
+   description: String
+}
+class InfectionCard {
+  + InfectionCard():
+  - colour: Colour
+  - nameCity: String
+  + equals(Object): boolean
+  # canEqual(Object): boolean
+  + hashCode(): int
+   colour: Colour
+   nameCity: String
+}
+enum Type << enumeration >> {
+  + Type():
+  + values(): Player, Effect
+  + valueOf(String): Type
+}
+
+GameCard --^ Card
+GameCard --> Type
+InfectionCard --^ Card
+CityCard --^ GameCard
+CrisisCard --^ GameCard
+EpidemicCard --^ GameCard
+EventCard --^ GameCard
+
+@enduml

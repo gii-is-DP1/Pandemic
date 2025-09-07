@@ -1,0 +1,34 @@
+@startuml
+
+!theme toy
+top to bottom direction
+
+exception BadRequestException
+User --- BadRequestException
+Achievement --- BadRequestException
+FriendRequest --- BadRequestException
+
+exception ResourceNotFoundException
+Authorities --- ResourceNotFoundException
+Achievement --- ResourceNotFoundException
+User --- ResourceNotFoundException
+FriendRequest --- ResourceNotFoundException
+
+exception AccessDeniedException
+User --- AccessDeniedException
+FriendRequest --- AccessDeniedException
+
+exception DataAccessException
+User --- DataAccessException
+Authorities --- DataAccessException
+
+exception UsersAreTheSameException
+FriendRequest --- UsersAreTheSameException
+
+exception UsersAreAlreadyFriendsException
+FriendRequest --- UsersAreAlreadyFriendsException
+
+exception UsersHaveAPendingRequestException
+FriendRequest --- UsersHaveAPendingRequestException
+
+@enduml

@@ -1,0 +1,26 @@
+@startuml
+
+!theme toy
+
+exception ResourceNotFoundException
+
+AuthController -- ResourceNotFoundException
+ActionController -- ResourceNotFoundException
+GameController -- ResourceNotFoundException
+AchievementRestController -- ResourceNotFoundException
+UserRestController -- ResourceNotFoundException
+CardService -- ResourceNotFoundException
+ActionService -- ResourceNotFoundException
+GameService -- ResourceNotFoundException
+LobbyService -- ResourceNotFoundException
+CharacterService -- ResourceNotFoundException
+FriendRequestService -- ResourceNotFoundException
+InvitationMessageService -- ResourceNotFoundException
+AchievementService -- ResourceNotFoundException
+StatisticsService -- ResourceNotFoundException
+AuthoritiesService -- ResourceNotFoundException
+UserService -- ResourceNotFoundException
+VirusService -- ResourceNotFoundException
+CityVirusService -- ResourceNotFoundException
+
+@enduml

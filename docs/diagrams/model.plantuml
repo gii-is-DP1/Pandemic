@@ -1,0 +1,582 @@
+@startuml
+
+!theme toy
+left to right direction
+
+class Ability {
+  + Ability(): 
+  - description: String
+  - cost: Boolean
+  - character: Character
+  + equals(Object): boolean
+  # canEqual(Object): boolean
+  + hashCode(): int
+   cost: Boolean
+   description: String
+   character: Character
+}
+class AbilityDTO {
+  + AbilityDTO(): 
+  - cost: Boolean
+  - id: Integer
+  - description: String
+  - characterId: Integer
+   cost: Boolean
+   description: String
+   characterId: Integer
+   id: Integer
+}
+class Achievement {
+  + Achievement(): 
+  ~ metric: Metric
+  - description: String
+  - threshold: double
+  - users: Set<User>
+  - badgeImage: String
+  + equals(Object): boolean
+  + hashCode(): int
+   description: String
+   badgeImage: String
+   metric: Metric
+   actualDescription: String
+   users: Set<User>
+   threshold: double
+}
+class Authorities {
+  + Authorities(): 
+  ~ authority: String
+  + fromString(String): Authorities
+  + toValue(): String
+   authority: String
+}
+class BaseEntity {
+  + BaseEntity(): 
+  # id: Integer
+  + equals(Object): boolean
+  # canEqual(Object): boolean
+  + hashCode(): int
+   id: Integer
+   new: boolean
+}
+class BoardGraph {
+  + BoardGraph(List<City>, List<List<City>>): 
+  + BoardGraph(Graph<City, DefaultEdge>, CityRepository): 
+  - board: Graph<City, DefaultEdge>
+  - cityRepository: CityRepository
+  + possibleMovements(City, Character): Set<City>
+  + getConnectedCities(City): Set<City>
+   allCities: Set<City>
+   board: Graph<City, DefaultEdge>
+   cityRepository: CityRepository
+}
+class Card {
+  + Card(): 
+  - character: Character
+  - discarded: Boolean
+  - image: String
+  - back: String
+  - game: Game
+   character: Character
+   image: String
+   discarded: Boolean
+   game: Game
+   back: String
+}
+class CardDTO {
+  + CardDTO(): 
+  - back: String
+  - gameId: Integer
+  - characterId: Integer
+  - id: Integer
+  - image: String
+  - discarded: Boolean
+  + getPlayerHandCardDTO(Card): CardDTO
+   image: String
+   discarded: Boolean
+   characterId: Integer
+   gameId: Integer
+   id: Integer
+   back: String
+}
+class Character {
+  + Character(): 
+  - user: User
+  - actualCity: City
+  - actionsImage: String
+  - game: Game
+  - abilities: List<Ability>
+  - cards: List<Card>
+  - characterImage: String
+  + equals(Object): boolean
+  # canEqual(Object): boolean
+  + hashCode(): int
+   abilities: List<Ability>
+   actualCity: City
+   characterImage: String
+   game: Game
+   cards: List<Card>
+   user: User
+   actionsImage: String
+}
+class CharacterDTO {
+  + CharacterDTO(Character): 
+  - cityId: Integer
+  - actionsImage: String
+  - abilities: List<AbilityDTO>
+  - cityName: String
+  - gameId: Integer
+  - characterImage: String
+  - id: Integer
+  - userId: Integer
+  - name: String
+  - cards: List<CardDTO>
+   name: String
+   userId: Integer
+   abilities: List<AbilityDTO>
+   characterImage: String
+   gameId: Integer
+   cityId: Integer
+   cityName: String
+   cards: List<CardDTO>
+   id: Integer
+   actionsImage: String
+}
+class ChatMessage {
+  + ChatMessage(): 
+  - username: String
+  - timestamp: String
+  - message: String
+   message: String
+   timestamp: String
+   username: String
+}
+class City {
+  + City(): 
+  - name: String
+  - connectedCities: List<City>
+  - viruses: Set<CityVirus>
+  - game: Game
+  - characters: Set<Character>
+  + deleteCharacter(Character): void
+  + addCharacter(Character): void
+  + hashCode(): int
+  + equals(Object): boolean
+  + addCityVirus(CityVirus): void
+   name: String
+   characters: Set<Character>
+   connectedCities: List<City>
+   game: Game
+   viruses: Set<CityVirus>
+}
+class CityCard {
+  + CityCard(): 
+  + CityCard(String, String, Boolean, Type, String, Integer, Colour): 
+  - colour: Colour
+  - population: Integer
+  - name: String
+  + equals(Object): boolean
+  # canEqual(Object): boolean
+  + hashCode(): int
+   colour: Colour
+   name: String
+   population: Integer
+}
+class CityCardDTO {
+  + CityCardDTO(): 
+  - colour: Colour
+  - population: Integer
+  - name: String
+  - type: Type
+   name: String
+   population: Integer
+   type: Type
+   colour: Colour
+}
+class CityDTO {
+  + CityDTO(City): 
+  - cityViruses: Set<CityVirusDTO>
+  - gameId: Integer
+  - connectedCities: List<String>
+  - cityCharacters: Set<CharacterDTO>
+  - id: Integer
+  - name: String
+   name: String
+   YCoordinate: Integer
+   cityCharacters: Set<CharacterDTO>
+   cityViruses: Set<CityVirusDTO>
+   connectedCities: List<String>
+   gameId: Integer
+   XCoordinate: Integer
+   id: Integer
+}
+class CityVirus {
+  + CityVirus(): 
+  - quantity: Integer
+  - city: City
+  - virus: Virus
+  - game: Game
+   quantity: Integer
+   game: Game
+   city: City
+   virus: Virus
+}
+class CityVirusDTO {
+  + CityVirusDTO(): 
+  + CityVirusDTO(CityVirus): 
+  - id: Integer
+  - quantity: Integer
+  - gameId: Integer
+  - cityId: Integer
+  - virusId: Integer
+   quantity: Integer
+   virusId: Integer
+   gameId: Integer
+   id: Integer
+   cityId: Integer
+}
+class CrisisCard {
+  + CrisisCard(): 
+  + CrisisCard(String, String, Boolean, Type, String, Boolean): 
+  - name: String
+  - active: Boolean
+  - description: String
+  + equals(Object): boolean
+  # canEqual(Object): boolean
+  + hashCode(): int
+   name: String
+   description: String
+   active: Boolean
+}
+class CrisisCardDTO {
+  + CrisisCardDTO(): 
+  - description: String
+  - active: Boolean
+  - type: Type
+   description: String
+   active: Boolean
+   type: Type
+}
+class EpidemicCard {
+  + EpidemicCard(): 
+  + EpidemicCard(String, String, Boolean, Type, String): 
+  - description: String
+  + equals(Object): boolean
+  # canEqual(Object): boolean
+  + hashCode(): int
+   description: String
+}
+class EpidemicCardDTO {
+  + EpidemicCardDTO(): 
+  - type: Type
+  - description: String
+   description: String
+   type: Type
+}
+class EventCard {
+  + EventCard(): 
+  + EventCard(String, String, Boolean, Type, String): 
+  - description: String
+  + equals(Object): boolean
+  # canEqual(Object): boolean
+  + hashCode(): int
+   description: String
+}
+class EventCardDTO {
+  + EventCardDTO(): 
+  - description: String
+  - type: Type
+   description: String
+   type: Type
+}
+class FriendDTO {
+  + FriendDTO(Integer, String): 
+  - username: String
+  - id: Integer
+   id: Integer
+   username: String
+}
+class FriendRequest {
+  + FriendRequest(): 
+  - receiver: User
+  - status: RequestStatus
+  - sender: User
+   receiver: User
+   sender: User
+   status: RequestStatus
+}
+class FriendRequestDTO {
+  + FriendRequestDTO(): 
+  - receiverUsername: String
+  - id: Integer
+  - senderUsername: String
+  - status: String
+   status: String
+   receiverUsername: String
+   senderUsername: String
+   id: Integer
+}
+class Game {
+  + Game(): 
+  - infectionLevel: Integer
+  - creatorId: Integer
+  - difficulty: Difficulty
+  - cities: Set<City>
+  - cards: List<Card>
+  - endTime: LocalDateTime
+  - match: List<User>
+  - characters: List<Character>
+  - actionsLeft: Integer
+  - startTime: LocalDateTime
+  - messages: List<ChatMessage>
+  - isPrivate: Boolean
+  - codeLobby: String
+  - victory: Boolean
+  - outbreakLevel: Integer
+  - turnStage: TurnStage
+  - name: String
+  - characterIndicator: Integer
+  - status: StatusGame
+  - boardGraph: BoardGraph
+  + hashCode(): int
+  + equals(Object): boolean
+  # canEqual(Object): boolean
+  + generateCodeLobby(): String
+  + updateCharacterIndicator(): void
+  + getCityByName(String): City
+  + addCity(City): void
+   isPrivate: Boolean
+   endTime: LocalDateTime
+   duration: Duration
+   victory: Boolean
+   match: List<User>
+   actionsLeft: Integer
+   characters: List<Character>
+   characterIndicator: Integer
+   difficulty: Difficulty
+   name: String
+   status: StatusGame
+   cities: Set<City>
+   creatorId: Integer
+   turnStage: TurnStage
+   outbreakLevel: Integer
+   startTime: LocalDateTime
+   infectionLevel: Integer
+   boardGraph: BoardGraph
+   codeLobby: String
+   cards: List<Card>
+   messages: List<ChatMessage>
+}
+class GameCard {
+  + GameCard(String, String, Boolean, Type): 
+  + GameCard(): 
+  - type: Type
+   type: Type
+}
+class GameDTO {
+  + GameDTO(): 
+  - creatorId: Integer
+  - endTime: LocalDateTime
+  - codeLobby: String
+  - characters: List<CharacterDTO>
+  - actionsLeft: Integer
+  - turnStage: TurnStage
+  - startTime: LocalDateTime
+  - messages: List<ChatMessage>
+  - difficulty: Difficulty
+  - isPrivate: Boolean
+  - cities: Set<CityDTO>
+  - name: String
+  - status: StatusGame
+  - isVictory: Boolean
+  - id: Integer
+  - characterIndicator: Integer
+  - cards: List<CardDTO>
+  - infectionLevel: Integer
+  - outbreakLevel: Integer
+   isPrivate: Boolean
+   endTime: LocalDateTime
+   actionsLeft: Integer
+   characters: List<CharacterDTO>
+   isVictory: Boolean
+   id: Integer
+   characterIndicator: Integer
+   difficulty: Difficulty
+   name: String
+   status: StatusGame
+   cities: Set<CityDTO>
+   creatorId: Integer
+   turnStage: TurnStage
+   outbreakLevel: Integer
+   startTime: LocalDateTime
+   infectionLevel: Integer
+   codeLobby: String
+   cards: List<CardDTO>
+   messages: List<ChatMessage>
+}
+class InfectionCard {
+  + InfectionCard(): 
+  - colour: Colour
+  - nameCity: String
+  + equals(Object): boolean
+  # canEqual(Object): boolean
+  + hashCode(): int
+   colour: Colour
+   nameCity: String
+}
+class InfectionCardDTO {
+  + InfectionCardDTO(): 
+  - colour: Colour
+  - nameCity: String
+   colour: Colour
+   nameCity: String
+}
+class InvitationMessage {
+  + InvitationMessage(): 
+  - message: String
+  - sender: User
+  - receiver: User
+   receiver: User
+   sender: User
+   message: String
+}
+class InvitationMessageDTO {
+  + InvitationMessageDTO(): 
+  - id: Integer
+  - senderUserName: String
+  - message: String
+  - receiverUserName: String
+   id: Integer
+   senderUserName: String
+   message: String
+   receiverUserName: String
+}
+class LobbyDTO {
+  + LobbyDTO(): 
+  - match: List<String>
+  - id: Integer
+  - startTime: LocalDateTime
+  - endTime: LocalDateTime
+  - duration: Duration
+  - name: String
+  - difficulty: Difficulty
+  - status: StatusGame
+  - creatorId: Integer
+  - isPrivate: Boolean
+  - codeLobby: String
+  - victory: Boolean
+   difficulty: Difficulty
+   name: String
+   isPrivate: Boolean
+   endTime: LocalDateTime
+   status: StatusGame
+   creatorId: Integer
+   duration: Duration
+   victory: Boolean
+   startTime: LocalDateTime
+   match: List<String>
+   codeLobby: String
+   id: Integer
+}
+class NamedEntity {
+  + NamedEntity(): 
+  - name: String
+  + toString(): String
+   name: String
+}
+class User {
+  + User(): 
+  ~ password: String
+  - achievements: Set<Achievement>
+  - receivedFriendRequests: Set<FriendRequest>
+  ~ authority: Authorities
+  ~ username: String
+  - sentFriendRequests: Set<FriendRequest>
+  - friends: List<User>
+  - loginCount: int
+  - characters: List<Character>
+  + hasAuthority(String): Boolean
+  + addCharacter(Character): void
+  + addFriend(User): void
+  + addReceivedFriendRequest(FriendRequest): void
+  + removeReceivedFriendRequest(FriendRequest): void
+  + removeFriend(User): void
+  + removeSentFriendRequest(FriendRequest): void
+  + hasAnyAuthority(String[]): Boolean
+  + addSentFriendRequest(FriendRequest): void
+   password: String
+   sentFriendRequests: Set<FriendRequest>
+   characters: List<Character>
+   achievements: Set<Achievement>
+   username: String
+   receivedFriendRequests: Set<FriendRequest>
+   authority: Authorities
+   friends: List<User>
+   loginCount: int
+}
+class UserDTO {
+  + UserDTO(): 
+  - id: Integer
+  - username: String
+  - authority: String
+  - password: String
+   password: String
+   authority: String
+   username: String
+   id: Integer
+}
+class Virus {
+  + Virus(): 
+  - discoveredCure: Boolean
+  - colour: Colour
+  - game: Game
+  - number: Integer
+  + equals(Object): boolean
+  # canEqual(Object): boolean
+  + hashCode(): int
+   discoveredCure: Boolean
+   game: Game
+   colour: Colour
+   number: Integer
+}
+class VirusDTO {
+  + VirusDTO(): 
+  - number: Integer
+  - gameId: Integer
+  - id: Integer
+  - colour: Colour
+  - discoveredCure: Boolean
+   discoveredCure: Boolean
+   gameId: Integer
+   colour: Colour
+   id: Integer
+   number: Integer
+}
+
+Ability               --^  BaseEntity
+Achievement           --^  NamedEntity
+Authorities           --^  BaseEntity
+Card                  --^  BaseEntity
+Character             --^  NamedEntity
+ChatMessage           --^  BaseEntity
+City                  --^  BaseEntity
+CityCard              --^  GameCard
+CityCardDTO           --^  CardDTO
+CityVirus             --^  BaseEntity
+Coordinate            --^  BaseEntity
+CrisisCard            --^  GameCard
+CrisisCardDTO         --^  CardDTO
+EpidemicCard          --^  GameCard
+EpidemicCardDTO       --^  CardDTO
+EventCard             --^  GameCard
+EventCardDTO          --^  CardDTO
+FriendRequest         --^  BaseEntity
+Game                  --^  BaseEntity
+GameCard              --^  Card
+InfectionCard         --^  Card
+InfectionCardDTO      --^  CardDTO
+InvitationMessage     --^  BaseEntity
+NamedEntity           --^  BaseEntity
+Person                --^  BaseEntity
+User                  --^  BaseEntity
+Virus                 --^  BaseEntity
+@enduml

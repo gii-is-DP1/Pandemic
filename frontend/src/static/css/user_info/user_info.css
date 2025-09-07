@@ -1,0 +1,157 @@
+/* Fondo específico solo para la página de perfil */
+.profile-page {
+    background: linear-gradient(135deg, #1a1a2e, #16213e, #0f3460);    min-height: 100vh; /* Asegura que ocupe toda la pantalla */
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    padding: 2rem;
+}
+
+/* Contenedor Principal */
+.profile-container {
+    width: 100%;
+    max-width: 1000px;
+    background: #1e272e; /* Fondo más oscuro */
+    border-radius: 12px;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.6);
+    color: #f1f2f6;
+    max-height: 80vh;
+    overflow-y: auto;
+    padding: 1rem;
+}
+
+/* Encabezado */
+.profile-header {
+    text-align: center;
+    padding: 2rem;
+    background: linear-gradient(135deg, #009fff, #ec2f4b);
+}
+
+.profile-avatar {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    border: 4px solid #2ecc71;
+    margin-bottom: 1rem;
+}
+
+.profile-username {
+    font-size: 2.5rem;
+    font-weight: bold;
+    margin: 0;
+}
+
+.profile-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.profile-button {
+    border: none;
+    padding: 0.5rem 1.5rem;
+    border-radius: 8px;
+    transition: transform 0.3s ease;
+}
+
+.profile-button:hover {
+    transform: scale(1.05);
+}
+
+/* Tabla de Juegos */
+.profile-section {
+    padding: 2rem;
+    background: #222831;
+}
+
+.section-title {
+    text-align: center;
+    color: #2ecc71;
+    font-size: 1.8rem;
+    margin-bottom: 1rem;
+}
+
+.profile-table {
+    color: #ffffff;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.profile-table thead {
+    background-color: #00adb5;
+}
+
+.profile-table tbody tr:nth-child(even) {
+    background-color: #393e46;
+}
+
+.profile-table tbody tr:hover {
+    background-color: #00adb5;
+    transition: background-color 0.3s ease;
+}
+
+.no-games {
+    text-align: center;
+    color: #b3b3b3;
+}
+
+/* Responsividad */
+@media (max-width: 768px) {
+    .profile-container {
+        padding: 1rem;
+    }
+
+    .profile-username {
+        font-size: 1.8rem;
+    }
+}
+.profile-role-button {
+    margin-top: 1.5rem;
+    display: flex;
+    justify-content: center;
+}
+
+.discover-role-button {
+    font-size: 1.1rem;
+    padding: 0.75rem 2rem;
+    border-radius: 8px;
+    background: linear-gradient(135deg, #2ecc71, #27ae60);
+    color: #ffffff;
+    border: none;
+    transition: transform 0.3s ease, background 0.3s ease;
+}
+
+.discover-role-button:hover {
+    background: linear-gradient(135deg, #27ae60, #2ecc71);
+    transform: scale(1.05);
+    color: #f1f2f6;
+}
+.profile-picture-upload .profile-button {
+    font-size: 1rem; /* Se ajusta a la base del tamaño del texto */
+    font-weight: bold;
+    padding: 0.5em 1.5em; /* Espaciado relativo al tamaño de fuente */
+    border: none;
+    border-radius: 0.5em; /* Bordes redondeados adaptativos */
+    background: linear-gradient(135deg, #6a11cb, #2575fc);
+    color: #ffffff;
+    cursor: pointer;
+    transition: transform 0.3s ease, background 0.3s ease, box-shadow 0.3s ease;
+    box-shadow: 0 0.5em 1em rgba(0, 0, 0, 0.3);
+    max-width: 80%; /* Limita el ancho máximo a un 80% del contenedor */
+    text-align: center; /* Asegura que el texto esté centrado */
+    transform: translateX(10%); /* Centra el botón en el contenedor */
+}
+
+.profile-picture-upload .profile-button:hover {
+    background: linear-gradient(135deg, #2575fc, #6a11cb);
+    transform: scale(1.05) translateX(10%);
+    box-shadow: 0 1em 2em rgba(0, 0, 0, 0.5);
+}
+
+.profile-picture-upload .profile-button:active {
+    transform: scale(0.95);
+    box-shadow: 0 0.3em 0.6em rgba(0, 0, 0, 0.2);
+}
+
+

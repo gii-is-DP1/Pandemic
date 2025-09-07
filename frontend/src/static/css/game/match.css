@@ -1,0 +1,684 @@
+body { overflow: hidden; }
+
+.game-match-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+.chat-alert {
+    color: red;
+    font-weight: bold;
+    margin-left: 8px;
+    animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+    100% { transform: scale(1); }
+}
+
+/* board styles */
+.game-board{
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    object-position: center;
+    z-index: -1;
+    transform: scale(0.82);
+}
+
+/* chat styles */
+.board-container {
+    display: flex;
+    width: 100%;
+    justify-content: space-between;
+}
+
+.chat-container {
+    width: 17%;
+    height: 50%;
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 15px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    top: 12.5%;
+    right: 20px;
+    font-family: 'Arial', sans-serif;
+    transition: transform 0.3s ease-in-out, opacity 0.3s ease-in-out;
+    opacity: 1;
+    z-index: 1000;
+}
+.chat-container.hidden {
+    transform: translateX(110%);
+    opacity: 0;
+}
+.chat-header {
+    background: rgb(161, 42, 35);
+    color: white;
+    border-radius: 15px 15px 0 0;
+    padding: 10px 180px 10px 10px;
+}
+
+.chat-header h2{
+    font-size: 30px;
+    font-weight: bold;
+    text-align: center;
+}
+
+.chat-box {
+    flex: 1;
+    overflow-y: auto;
+    padding: 10px;
+    border: 1px solid #ddd;
+    background: #f9f9f9;
+    border-radius: 0 0 10px 10px;
+    margin-bottom: 1%;
+}
+
+.chat-box div {
+    margin: 5px 0;
+    padding: 8px;
+    border-radius: 15px;
+    color: #333;
+    max-width: 69%;
+}
+
+.chat-box div span {
+    font-size: 14px;
+    display: block;
+    word-break: break-word;
+}
+
+.chat-box .my-message {
+    background: #e1f5fe;
+    text-align: left;
+    align-self: flex-start;
+    margin-right: auto;
+}
+
+.chat-box .other-message {
+    background: #f1e1fe;
+    text-align: right;
+    align-self: flex-end;
+    margin-left: auto;
+}
+.chat-input {
+    display: flex;
+    align-items: center;
+    padding: 10px;
+    border-top: 1px solid #ddd;
+    background: #fff;
+    border-radius: 0 0 15px 15px;
+    width: 100%;
+}
+.chat-input input {
+    flex: 1;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    margin-right: 5px;
+    font-size: 14px;
+    width: 100%;
+}
+.chat-input button {
+    padding: 10px 15px;
+    background: rgb(161, 42, 35);
+    border: none;
+    color: white;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: background 0.3s;
+}
+.chat-input button:hover {
+    background: rgb(135, 34, 29);
+    transform: scale(1.05);
+}
+
+/* toggle chat button */
+.toggle-chat-button {
+    position: fixed;
+    top: 13.5%;
+    right: 1.5%;
+    padding: 10px 15px;
+    background-color: rgb(161, 42, 35);
+    color: #fff;
+    border: none;
+    border-radius: 15px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: bold;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+    transition: background-color 0.3s, transform 0.2s;
+    z-index: 1001;
+}
+.toggle-chat-button:hover {
+    background-color: rgb(135, 34, 29);
+    transform: scale(1.05);
+}
+.toggle-chat-button.chat-visible {
+    background-color: transparent;
+    color: white;
+    box-shadow: none;
+}
+
+/* players info styles */
+.players-info {
+    z-index: 11;
+}
+.players-info ul {
+    display: flex;
+    position: fixed;
+    top: 92%;
+    left: 10vw;
+}
+
+.players-info li {
+    margin-right: 35px;
+    border: none;
+}
+
+/* card button */
+.card-button {
+    border-radius: 0.75rem;
+    background: none;
+    border: none;
+    padding: 0;
+    width: 10vw;
+    transition: transform 0.5s ease;
+}
+
+.card-button:hover {
+    transform: scale(1.2) translateY(-12vw);
+}
+
+/* cards style */
+.card-image {
+    width: 100% !important;
+    height: auto !important;
+    border-radius: 0.75rem !important;
+}
+
+/* cards animation */
+.cards-container.animating .card {
+    position: relative;
+    opacity: 0;
+    transform: translateX(-200px) rotate(-30deg);
+    animation: dealCard 0.7s ease-out forwards;
+}
+
+@keyframes dealCard {
+    to {
+        opacity: 1;
+        transform: translateX(0) rotate(0deg);
+    }
+}
+
+/* player info styles */
+.character-info, .actions-info {
+    width: 100%;
+    max-width: 300px;
+    height: auto;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1), 0 1px 3px rgba(0, 0, 0, 0.06);
+    margin: 10px 0;
+    display: block;
+    border: 2px solid #fff;
+}
+.character-info {
+    width: 250px;
+    height: auto;
+}
+.actions-info {
+    width: 550px;
+    height: auto;
+    margin: 10px;
+}
+.hidden {
+    display: none;
+}
+
+.character-actions-info-button {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    padding: 10px 15px;
+    color: #fff;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    font-weight: bold;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+    transition: background-color 0.3s, transform 0.2s;
+    gap: 8px;
+    background-color: #007bff;
+}
+.character-actions-info-button:hover {
+    transform: scale(1.05);
+}
+
+.modal-body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    gap: 15px;
+}
+
+.message-trapezoid {
+    position: fixed;
+    top: 9%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60%;
+    height: 8%;
+    background: linear-gradient(to right, #f78b17   0%, #f04d14 50%, #f78b17 100%);
+    clip-path: polygon(0% 0%, 100% 0%, 80% 100%, 20% 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-weight: bold;
+    font-size: 100%;
+    font-family: "Open Sans", sans-serif;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    border-radius: 5px;
+    text-align: center;
+    z-index: 11;
+}
+
+.card-to-show {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(1.2);
+    z-index: 10;
+    border-radius: 10px;
+}
+
+.card-to-show img{
+    border-radius: 1rem;
+}
+
+.initiate-trade-button{
+    position: fixed;
+    bottom: 75vh;
+    left: 0.5%;
+    width: 8%;
+    background-color: #007bff;
+    border: none;
+    color: white;
+    padding: 0.5vh 0.5vw;
+    text-align: center;
+    text-decoration: none;
+    display: inline-block;
+    font-size: 1.5vh;
+    cursor: pointer;
+    border-radius: 1.5vh;
+    transition: background-color 0.3s ease;
+}
+
+.initiate-trade-button:hover {
+    background-color: #1d3d67;
+    transform: scale(1.05);
+}
+
+.move-pawn-character-button {
+    position: fixed;
+    left: 0.5%;
+    background-color: #92278f;
+    border: none;
+    color: white;
+    padding: 0.5vh 0.5vw;
+    text-align: center;
+    text-decoration: none;
+    display: inline-block;
+    font-size: 1.5vh;
+    cursor: pointer;
+    border-radius: 1vh;
+    transition: background-color 0.3s ease;
+    width: 8%;
+    white-space: normal;
+    word-wrap: break-word;
+    max-height: 7%;
+}
+
+.move-pawn-character-button:hover {
+    background-color: #57174b;
+    transform: scale(1.05);
+}
+
+/* Estilos específicos */
+.move-pawn-character-to-neighbouring-city {
+    bottom: 67.8vh;
+}
+
+.move-pawn-character-to-another-pawn-city {
+    bottom: 60.5vh;
+}
+
+.vaccine-button-no-modal {
+    position: fixed;
+    bottom: 85vh;
+    left: 0.5%;
+    width: 8%;
+    background-color: #4CAF50;
+    border: none;
+    color: white;
+    padding: 0.5vh 0.5vw;
+    text-align: center;
+    text-decoration: none;
+    display: inline-block;
+    font-size: 1.5vh;
+    cursor: pointer;
+    border-radius: 1.5vh;
+    transition: background-color 0.3s ease;
+}
+
+.vaccine-button-no-modal:hover {
+    background-color: #235426;
+    transform: scale(1.05);
+}
+
+.vaccine-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 2vw;
+}
+
+button.vaccine-button {
+    padding: 1rem 2rem;
+    font-size: 1rem;
+    font-weight: bold;
+    border: none;
+    border-radius: 0.5rem;
+    transition: all 0.3s ease-in-out;
+    cursor: pointer;
+}
+
+button.vaccine-button:hover {
+    transform: scale(1.1);
+    opacity: 0.9;
+}
+
+button.vaccine-button:focus {
+    outline: none;
+    box-shadow: 0 0 0.5rem rgba(0, 0, 0, 0.3);
+}
+
+/* Estilos específicos por color */
+button.vaccine-button.red {
+    background-color: #dc3545;
+    color: white;
+}
+
+button.vaccine-button.red:hover {
+    background-color: #c82333;
+   color:black;
+}
+
+button.vaccine-button.yellow {
+    background-color: #ffc107;
+    color: #212529;
+}
+
+button.vaccine-button.yellow:hover {
+    background-color: #e0a800;
+}
+
+button.vaccine-button.blue {
+    background-color: #007bff;
+    color: white;
+}
+
+button.vaccine-button.blue:hover {
+    background-color: #0056b3;
+  color:black;
+}
+
+.card-text {
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #333;
+    margin-right: 1rem;
+    flex-grow: 1;
+}
+
+.discard-modal-btn {
+    background-color: #e63946;
+    color: white;
+    border: none;
+    padding: 0.4rem 0.8rem;
+    border-radius: 0.5rem;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    font-size: 1rem;
+}
+
+.discard-modal-btn:hover {
+    background-color: #cc0000;
+}
+
+
+.discard-card-button {
+    position: fixed;
+    bottom: 80vh;
+    left: 0.5%;
+    width: 8%;
+    background-color: #ccae29;
+    border: none;
+    color: white;
+    padding: 0.5vh 0.5vw;
+    text-align: center;
+    text-decoration: none;
+    display: inline-block;
+    font-size: 1.5vh;
+    cursor: pointer;
+    border-radius: 1.5vh;
+    transition: background-color 0.3s ease;
+}
+.discard-card-button:hover {
+    background-color: #765e28;
+    transform: scale(1.05);
+}
+
+/* toggle chat button */
+.toggle-game-info-button {
+    position: fixed;
+    top: 80.5%;
+    right: 1.5%;
+    padding: 10px 15px;
+    background-color: #203a43;
+    color: #fff;
+    border: none;
+    border-radius: 15px;
+    cursor: pointer;
+    font-size: 30px;
+    font-weight: bold;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+    transition: background-color 0.3s, transform 0.2s;
+    z-index: 10;
+}
+.toggle-game-info-button:hover {
+    background-color: #0f2027;
+    transform: scale(1.05);
+}
+.toggle-game-info-button.game-info-visible {
+    background-color: #2c5364;
+    color: white;
+    box-shadow: none;
+}
+
+.game-info {
+    position: fixed;
+    top: 7.2%;
+    right: 50%;
+    transform: translateX(50%);
+    background: linear-gradient(to right, #2c5364, #203a43, #0f2027);
+    color: #fff;
+    padding: 1rem 1.5rem;
+    border-radius: 8px;
+    width: fit-content;
+    margin: 1rem auto;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+    font-family: "Open Sans", sans-serif;
+    z-index: 11;
+}
+
+.game-info h2 {
+    font-size: 1.4rem;
+    font-weight: 600;
+    text-align: center;
+}
+
+.game-info-row {
+    display: grid;
+    grid-template-columns: repeat(3, auto 1fr);
+    column-gap: 3rem;
+    align-items: center;
+}
+
+.game-info-title {
+    font-weight: 600;
+    color: #FFD369;
+    text-align: center;
+}
+
+.game-info-value {
+    font-weight: 400;
+    color: #ffffff;
+    text-align: left;
+}
+
+.Leave-Game-Button {
+    position: fixed;
+    bottom: 10%;
+    left: 0.5%;
+    width: 8%;
+    background-color: #dc3545;
+    color: white;
+    border: none;
+    padding: 0.5rem 1rem;
+    border-radius: 0.5rem;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    font-size: 1.5vh;
+    word-wrap: break-word;
+    max-height: 4%;
+}
+.Leave-Game-Button:hover {
+    background-color: #731720;
+    transform: scale(1.05);
+}
+.achievement-image{
+    width: 9rem;
+    height: 9rem;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 0.25rem solid #000;
+}
+.semiluna-left, .semiluna-right {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 4vw;
+    height: 8vh;
+    border: none;
+    background-color: #007bff;
+    color: white;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2vw;
+    border-radius: 50%;
+}
+
+.semiluna-left {
+    left: 0;
+    border-top-left-radius: 4vw;
+    border-bottom-left-radius: 4vw;
+}
+
+.semiluna-right {
+    right: 0;
+    border-top-right-radius: 4vw;
+    border-bottom-right-radius: 4vw;
+}
+.semiluna-left:hover, .semiluna-right:hover {
+    background-color: #0056b3;
+    transform: translateY(-50%) scale(1.05);
+}
+.spectated-player-name {
+    background: linear-gradient(to right, #2c5364, #203a43, #0f2027);
+    color: #fff;
+    padding: 1rem 1.5rem;
+    border-radius: 8px;
+    width: fit-content;
+    margin: 1rem auto;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+    font-family: "Open Sans", sans-serif;
+    font-size: 1.4rem;
+    font-weight: 600;
+    text-align: center;
+}
+.timer-container {
+    background-color: #f0f0f0;
+    border: 0.1rem solid #ccc;
+    border-radius: 0.5rem;
+    padding: 0.5rem;
+    display: inline-block;
+    font-family: 'Arial', sans-serif;
+    font-size: 1.2rem;
+    color: #333;
+    text-align: center;
+    position: fixed;
+    top: 9%;
+}
+
+/* bottom colors depending on user archetype */
+.Generalist {
+    background: rgb(104,119,124);
+}
+.Generalist:hover, .Generalist:active {
+    background: rgb(95, 107, 112);
+    border-color: rgba(80, 90, 94,.7) !important;
+    box-shadow: inset 0 1px 1px rgba(80, 90, 94, 0.075), 0 0 8px rgba(80, 90, 94, 0.85) !important;
+}
+
+.Dispatcher {
+    background: rgb(255,98,186);
+}
+.Dispatcher:hover, .Dispatcher:active {
+    background: rgb(200, 84, 149);
+    border-color: rgba(255,98,186,.7) !important;
+    box-shadow: inset 0 1px 1px rgba(255,98,186, 0.075), 0 0 8px rgba(255,98,186, 0.85) !important;
+}
+
+.Researcher {
+    background: rgb(103,54,15);
+}
+.Researcher:hover, .Researcher:active {
+    background: rgb(73, 40, 14);
+    border-color: rgba(103,54,15,.7) !important;
+    box-shadow: inset 0 1px 1px rgba(103,54,15, 0.075), 0 0 8px rgba(103,54,15, 0.85) !important;
+}
+
+.Medic {
+    background: rgb(255,131,64);
+}
+.Medic:hover, .Researcher:active {
+    background: rgb(181, 98, 53);
+    border-color: rgba(255,131,64,.7) !important;
+    box-shadow: inset 0 1px 1px rgba(255,131,64, 0.075), 0 0 8px rgba(255,131,64, 0.85) !important;
+}

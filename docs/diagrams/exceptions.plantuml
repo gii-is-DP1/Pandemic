@@ -1,0 +1,54 @@
+@startuml
+
+!theme toy
+
+exception AccessDeniedException
+exception BadCredentialsException
+exception CityNotFoundException
+exception GameIsNotALobbyException
+exception GameNotFoundException
+exception LobbyFullException
+exception LobbyNotFoundException
+exception RequestPendingException
+exception UserAlreadyInALobbyException
+exception UserIsNotInTheLobbyException
+exception UserNotLoggedInException
+exception UsersAreAlreadyFriendsException
+exception UsersAreTheSameException
+exception UsersHaveAPendingRequestException
+exception UsernameNotFoundException
+exception IOException
+exception DataAccessException
+exception IllegalStateException
+
+CardService -- IllegalStateException
+ActionService -- IllegalStateException
+CharacterService -- IllegalStateException
+AuthController -- BadCredentialsException
+GameController -- LobbyNotFoundException
+WebSocketController -- LobbyNotFoundException
+UserRestController -- IOException
+GameService -- GameNotFoundException
+GameService -- CityNotFoundException
+GameService -- LobbyNotFoundException
+GameService -- GameIsNotALobbyException
+GameService -- UserAlreadyInALobbyException
+LobbyService -- LobbyNotFoundException
+LobbyService -- GameNotFoundException
+LobbyService -- GameIsNotALobbyException
+LobbyService -- LobbyFullException
+LobbyService -- UserAlreadyInALobbyException
+LobbyService -- UserIsNotInTheLobbyException
+FriendRequestService -- AccessDeniedException
+FriendRequestService -- RequestPendingException
+FriendRequestService -- UsersAreAlreadyFriendsException
+FriendRequestService -- UsersAreTheSameException
+FriendRequestService -- UsersHaveAPendingRequestException
+InvitationMessageService -- AccessDeniedException
+AuthoritiesService -- DataAccessException
+UserService -- AccessDeniedException
+UserService -- DataAccessException
+UserDetailsServiceImpl -- UsernameNotFoundException
+FileStorageService -- IOException
+
+@enduml

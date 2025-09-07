@@ -1,0 +1,260 @@
+@startuml
+
+!theme toy
+top to bottom direction
+
+class AbilityDTO {
+  + AbilityDTO():
+  - cost: Boolean
+  - id: Integer
+  - description: String
+  - characterId: Integer
+   cost: Boolean
+   description: String
+   characterId: Integer
+   id: Integer
+}
+class CardDTO {
+  + CardDTO():
+  - back: String
+  - gameId: Integer
+  - characterId: Integer
+  - id: Integer
+  - image: String
+  - discarded: Boolean
+  + getPlayerHandCardDTO(Card): CardDTO
+   image: String
+   discarded: Boolean
+   characterId: Integer
+   gameId: Integer
+   id: Integer
+   back: String
+}
+class CharacterDTO {
+  + CharacterDTO(Character):
+  - cityId: Integer
+  - actionsImage: String
+  - abilities: List<AbilityDTO>
+  - cityName: String
+  - gameId: Integer
+  - characterImage: String
+  - id: Integer
+  - userId: Integer
+  - name: String
+  - cards: List<CardDTO>
+   name: String
+   userId: Integer
+   abilities: List<AbilityDTO>
+   characterImage: String
+   gameId: Integer
+   cityId: Integer
+   cityName: String
+   cards: List<CardDTO>
+   id: Integer
+   actionsImage: String
+}
+class CityCardDTO {
+  + CityCardDTO():
+  - colour: Colour
+  - population: Integer
+  - name: String
+  - type: Type
+   name: String
+   population: Integer
+   type: Type
+   colour: Colour
+}
+class CityDTO {
+  + CityDTO(City):
+  - cityViruses: Set<CityVirusDTO>
+  - gameId: Integer
+  - connectedCities: List<String>
+  - cityCharacters: Set<CharacterDTO>
+  - id: Integer
+  - name: String
+   name: String
+   cityCharacters: Set<CharacterDTO>
+   cityViruses: Set<CityVirusDTO>
+   connectedCities: List<String>
+   gameId: Integer
+   id: Integer
+}
+class CityVirusDTO {
+  + CityVirusDTO():
+  + CityVirusDTO(CityVirus):
+  - id: Integer
+  - quantity: Integer
+  - gameId: Integer
+  - cityId: Integer
+  - virusId: Integer
+   quantity: Integer
+   virusId: Integer
+   gameId: Integer
+   id: Integer
+   cityId: Integer
+}
+class CrisisCardDTO {
+  + CrisisCardDTO():
+  - description: String
+  - active: Boolean
+  - type: Type
+   description: String
+   active: Boolean
+   type: Type
+}
+class EpidemicCardDTO {
+  + EpidemicCardDTO():
+  - type: Type
+  - description: String
+   description: String
+   type: Type
+}
+class EventCardDTO {
+  + EventCardDTO():
+  - description: String
+  - type: Type
+   description: String
+   type: Type
+}
+class FriendDTO {
+  + FriendDTO(Integer, String):
+  - username: String
+  - id: Integer
+   id: Integer
+   username: String
+}
+class FriendRequestDTO {
+  + FriendRequestDTO():
+  - receiverUsername: String
+  - id: Integer
+  - senderUsername: String
+  - status: String
+   status: String
+   receiverUsername: String
+   senderUsername: String
+   id: Integer
+}
+class GameDTO {
+  + GameDTO():
+  - creatorId: Integer
+  - endTime: LocalDateTime
+  - codeLobby: String
+  - characters: List<CharacterDTO>
+  - actionsLeft: Integer
+  - turnStage: TurnStage
+  - startTime: LocalDateTime
+  - messages: List<ChatMessage>
+  - difficulty: Difficulty
+  - isPrivate: Boolean
+  - cities: Set<CityDTO>
+  - name: String
+  - status: StatusGame
+  - isVictory: Boolean
+  - id: Integer
+  - characterIndicator: Integer
+  - cards: List<CardDTO>
+  - infectionLevel: Integer
+  - outbreakLevel: Integer
+   isPrivate: Boolean
+   endTime: LocalDateTime
+   actionsLeft: Integer
+   characters: List<CharacterDTO>
+   isVictory: Boolean
+   id: Integer
+   characterIndicator: Integer
+   difficulty: Difficulty
+   name: String
+   status: StatusGame
+   cities: Set<CityDTO>
+   creatorId: Integer
+   turnStage: TurnStage
+   outbreakLevel: Integer
+   startTime: LocalDateTime
+   infectionLevel: Integer
+   codeLobby: String
+   cards: List<CardDTO>
+   messages: List<ChatMessage>
+}
+class InfectionCardDTO {
+  + InfectionCardDTO():
+  - colour: Colour
+  - nameCity: String
+   colour: Colour
+   nameCity: String
+}
+class InvitationMessageDTO {
+  + InvitationMessageDTO():
+  - id: Integer
+  - senderUserName: String
+  - message: String
+  - receiverUserName: String
+   id: Integer
+   senderUserName: String
+   message: String
+   receiverUserName: String
+}
+class LobbyDTO {
+  + LobbyDTO():
+  - match: List<String>
+  - id: Integer
+  - startTime: LocalDateTime
+  - endTime: LocalDateTime
+  - duration: Duration
+  - name: String
+  - difficulty: Difficulty
+  - status: StatusGame
+  - creatorId: Integer
+  - isPrivate: Boolean
+  - codeLobby: String
+  - victory: Boolean
+   difficulty: Difficulty
+   name: String
+   isPrivate: Boolean
+   endTime: LocalDateTime
+   status: StatusGame
+   creatorId: Integer
+   duration: Duration
+   victory: Boolean
+   startTime: LocalDateTime
+   match: List<String>
+   codeLobby: String
+   id: Integer
+}
+class UserDTO {
+  + UserDTO():
+  - id: Integer
+  - username: String
+  - authority: String
+  - password: String
+   password: String
+   authority: String
+   username: String
+   id: Integer
+}
+class VirusDTO {
+  + VirusDTO():
+  - number: Integer
+  - gameId: Integer
+  - id: Integer
+  - colour: Colour
+  - discoveredCure: Boolean
+   discoveredCure: Boolean
+   gameId: Integer
+   colour: Colour
+   id: Integer
+   number: Integer
+}
+class MoveCityRequestDTO {
+    + MoveCityRequestDTO():
+    - cityId: Integer
+    -gameId: Integer
+    - senderId: Integer
+    - receiverId: Integer
+     status: String
+}
+InfectionCardDTO      --^  CardDTO
+CrisisCardDTO         --^  CardDTO
+EpidemicCardDTO       --^  CardDTO
+EventCardDTO          --^  CardDTO
+CityCardDTO           --^  CardDTO
+@enduml

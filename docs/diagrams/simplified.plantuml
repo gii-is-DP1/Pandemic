@@ -1,0 +1,220 @@
+@startuml
+
+!theme toy
+left to right direction
+
+class Ability {
+  + Ability():
+  - description: String
+  - cost: Boolean
+  - character: Character
+  + equals(Object): boolean
+  # canEqual(Object): boolean
+  + hashCode(): int
+   cost: Boolean
+   description: String
+   character: Character
+}
+class BoardGraph {
+  + BoardGraph(List<City>, List<List<City>>):
+  + BoardGraph(Graph<City, DefaultEdge>, CityRepository):
+  - board: Graph<City, DefaultEdge>
+  - cityRepository: CityRepository
+  + possibleMovements(City, Character): Set<City>
+  + getConnectedCities(City): Set<City>
+   allCities: Set<City>
+   board: Graph<City, DefaultEdge>
+   cityRepository: CityRepository
+}
+class Card {
+  + Card():
+  - character: Character
+  - discarded: Boolean
+  - image: String
+  - back: String
+  - game: Game
+   character: Character
+   image: String
+   discarded: Boolean
+   game: Game
+   back: String
+}
+class Character {
+  + Character():
+  - user: User
+  - actualCity: City
+  - actionsImage: String
+  - game: Game
+  - abilities: List<Ability>
+  - cards: List<Card>
+  - characterImage: String
+  + equals(Object): boolean
+  # canEqual(Object): boolean
+  + hashCode(): int
+   abilities: List<Ability>
+   actualCity: City
+   characterImage: String
+   game: Game
+   cards: List<Card>
+   user: User
+   actionsImage: String
+}
+class MoveCityRequest {
+  - Character sender
+  - Character receiver
+  - City city
+  - Integer gameId
+  - RequestStatus status
+}
+class ChatMessage {
+  + ChatMessage():
+  - username: String
+  - timestamp: String
+  - message: String
+   message: String
+   timestamp: String
+   username: String
+}
+class City {
+  + City():
+  - name: String
+  - connectedCities: List<City>
+  - viruses: Set<CityVirus>
+  - game: Game
+  - characters: Set<Character>
+  + deleteCharacter(Character): void
+  + addCharacter(Character): void
+  + hashCode(): int
+  + equals(Object): boolean
+  + addCityVirus(CityVirus): void
+   name: String
+   characters: Set<Character>
+   connectedCities: List<City>
+   game: Game
+   viruses: Set<CityVirus>
+}
+class CityVirus {
+  + CityVirus():
+  - quantity: Integer
+  - city: City
+  - virus: Virus
+  - game: Game
+   quantity: Integer
+   game: Game
+   city: City
+   virus: Virus
+}
+class Game {
+  + Game():
+  - infectionLevel: Integer
+  - creatorId: Integer
+  - difficulty: Difficulty
+  - cities: Set<City>
+  - cards: List<Card>
+  - endTime: LocalDateTime
+  - match: List<User>
+  - characters: List<Character>
+  - actionsLeft: Integer
+  - startTime: LocalDateTime
+  - messages: List<ChatMessage>
+  - isPrivate: Boolean
+  - codeLobby: String
+  - victory: Boolean
+  - outbreakLevel: Integer
+  - turnStage: TurnStage
+  - name: String
+  - characterIndicator: Integer
+  - status: StatusGame
+  - boardGraph: BoardGraph
+  + hashCode(): int
+  + equals(Object): boolean
+  # canEqual(Object): boolean
+  + generateCodeLobby(): String
+  + updateCharacterIndicator(): void
+  + getCityByName(String): City
+  + addCity(City): void
+   isPrivate: Boolean
+   endTime: LocalDateTime
+   duration: Duration
+   victory: Boolean
+   match: List<User>
+   actionsLeft: Integer
+   characters: List<Character>
+   characterIndicator: Integer
+   difficulty: Difficulty
+   name: String
+   status: StatusGame
+   cities: Set<City>
+   creatorId: Integer
+   turnStage: TurnStage
+   outbreakLevel: Integer
+   startTime: LocalDateTime
+   infectionLevel: Integer
+   boardGraph: BoardGraph
+   codeLobby: String
+   cards: List<Card>
+   messages: List<ChatMessage>
+}
+class Virus {
+  + Virus():
+  - discoveredCure: Boolean
+  - colour: Colour
+  - game: Game
+  - number: Integer
+  + equals(Object): boolean
+  # canEqual(Object): boolean
+  + hashCode(): int
+   discoveredCure: Boolean
+   game: Game
+   colour: Colour
+   number: Integer
+}
+enum Colour << enumeration >> {
+  + Colour():
+  + values(): Red, Yellow, Blue
+  + valueOf(String): Colour
+}
+enum Difficulty << enumeration >> {
+  + Difficulty():
+  + values(): Begginer, Standard, Heroic
+  + valueOf(String): Difficulty
+}
+enum TurnStage << enumeration >> {
+  + TurnStage():
+  + values(): Player_actions, Player_deck, Infection_deck
+  + valueOf(String): TurnStage
+}
+enum StatusGame << enumeration >> {
+  + StatusGame():
+  + values(): Lobby, In_progress, Finished
+  + valueOf(String): StatusGame
+}
+
+Game --> Character
+Game --> City
+Game --> ChatMessage
+Game --> Card
+Game --> BoardGraph
+Game --> StatusGame
+Game --> TurnStage
+Game --> Difficulty
+Game --> User
+
+City --> CityVirus : infected by
+City --> City : neighboring
+City --> Character : houses
+BoardGraph --> City : has as vertex
+
+Card --> Character : held by
+
+Character --> Ability : can
+Character --> Card : holds
+Character --> City : is in
+
+Virus --> Game : belongs to
+Virus --> Colour
+MoveCityRequest --> Character : sender
+MoveCityRequest --> Character : receiver
+MoveCityRequest --> City : city
+MoveCityRequest --> RequestStatus : status
+@enduml

@@ -1,0 +1,44 @@
+return (
+        @startuml
+
+!theme toy
+
+CardService ..> CharacterService
+CardService ..> CityVirusService
+CardService ..> VirusService
+AbilityService ..> CharacterService
+ActionService ..> CharacterService
+ActionService ..> CityService
+ActionService ..> CardService
+ActionService ..> GameService
+ActionService ..>CityVirusService
+ActionService ..> VirusService
+ActionService ..> StatisticsService
+CharacterService ..> UserService
+CityVirusService ..> CityService
+CityVirusService ..> VirusService
+CityVirusService ..> StatisticsService
+GameService ..> CardService
+GameService ..> VirusService
+GameService ..> CityVirusService
+GameService ..> CityService
+GameService ..> AbilityService
+GameService ..> CharacterService
+GameService ..> UserService
+GameService ..> StatisticsService
+LobbyService ..> UserService
+LobbyService ..> GameService
+LobbyService ..> CardService
+ExchangeRequestService ..> CharacterService
+ExchangeRequestService ..> CardService
+ExchangeRequestService ..> ActionService
+FriendRequestService ..> UserService
+InvitationMessageService ..> UserService
+InvitationMessageService ..> LobbyService
+StatisticsService ..> UserService
+StatisticsService ..> AchievementsService
+UserService ..> AuthoritiesService
+MoveCityRequestService ..> CharacterService
+@enduml
+
+    );

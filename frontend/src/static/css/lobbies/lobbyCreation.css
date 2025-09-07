@@ -1,0 +1,85 @@
+@font-face {
+    font-family: 'Helvetica Neue';
+    src: url('../../../../node_modules/frontend/src/static/fonts/HelveticaNeueBold.ttf');
+}
+
+@font-face {
+    font-family: 'Low Gun Screen';
+    src: url('../../../../node_modules/frontend/src/static/fonts/lgsb.ttf');
+}
+
+.lobby-creation-content {
+    margin: 0 auto;
+    height: 55vh;
+}
+
+.lobby-creation-content label  {
+    padding: 1.5vh;
+}
+
+.lobby-creation-content h2 {
+    font-size: 6vh !important;
+    margin-bottom: 7vh;
+}
+
+.lobby-creation-content .button-container {
+    /* alineamos los botones horizontalmente */
+    display: flex;
+    justify-content: center;
+}
+
+.lobby-creation-content button {
+    margin-top: 2vh;
+    /* definimos tamaño del boton */
+    width: 250px;
+    height: 40px;
+    padding: 0 0 50px 0;
+    /* definimos los colores del boton */
+    background-color: rgb(225, 193, 47);
+    border: none;
+    border-radius: 25px;
+    /* definimos el texto del boton */
+    color: black;
+    font-size: 4vh !important;
+
+    cursor: pointer; /* Cambiar el cursor al pasar */
+}
+
+/* cambio del color del botón al pasar por encima */
+.lobby-creation-content button:hover {
+    background-color: rgba(194,51,41,1);
+    border: none;
+}
+
+/* cambio del color del botón al hacer click o estar resaltado */
+.lobby-creation-content button:focus, .lobby-creation-content button:active {
+    background-color: rgb(225, 193, 47); /* Fondo transparente */
+    border: 2px solid rgb(225, 193, 47); /* Bordes dorados */
+    box-shadow: inset 0 1px 1px rgba(225, 193, 47, 0.075), 0 0 8px rgba(225, 193, 47, 0.85) !important;
+}
+
+input, option, select {
+    font-family: "Helvetica Neue" !important;
+    font-size: 15px;
+}
+
+/* estilos del botón de private */
+#isPrivate {
+    margin-top: 8px !important;
+    border: rgba(194,51,41,1);
+    cursor: pointer;
+}
+#isPrivate:checked {
+    background-color: rgba(194,51,41,1);
+    cursor: pointer;
+}
+#difficulty, #difficulty option {
+    cursor: pointer;
+}
+
+input:focus, option:focus, select:focus, #isPrivate:focus {
+    border-color: rgb(225, 193, 47) !important;
+    box-shadow: inset 0 1px 1px rgba(194,51,41, 0.075), 0 0 8px rgba(194,51,41, 0.85) !important;
+}
+
+

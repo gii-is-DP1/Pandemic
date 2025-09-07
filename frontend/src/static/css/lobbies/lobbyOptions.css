@@ -1,0 +1,70 @@
+@font-face {
+    font-family: 'Low Gun Screen';
+    src: url('../../../../node_modules/frontend/src/static/fonts/lgsb.ttf');
+}
+
+.lobby-options-container {
+    /* colocamos los elementos */
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: -1;
+    /* centramos los elementos */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.lobby-options-content {
+    /* colocamos los elementos */
+    z-index: 1;
+    position: absolute;
+    top: 0;
+    display: flex;
+    flex-direction: column; /* Coloca los botones en columna */
+    align-items: center; /* Centra los botones horizontalmente */
+}
+
+/* colocamos el logo de pandemic */
+.lobby-options-content img {
+    margin: 25vh 0 2vh 0;
+    max-width: 40vw;
+}
+
+.lobby-options-buttons  {
+    margin: 80px;
+    /* tamaño de los botones */
+    width: 250px;
+    height: 40px;
+    padding: 0 0 50px 0;
+    /* fuentes */
+    text-align: center; /* Alineación del texto al centro */
+    font-size: 30px;
+    display: flex;
+    flex-direction: column; /* Coloca los botones en columna */
+}
+.lobby-options-buttons button{
+    margin: 15px;
+    cursor: pointer; /* Cambiar el cursor al pasar */
+    /* tamaño de los botones */
+    width: 280px;
+    height: 40px;
+    padding: 0 0 50px 0;
+    /* colores de los botones */
+    background-color: rgb(225, 193, 47);
+    color: black;
+    border: none;
+    border-radius: 30px;
+    /* fuentes */
+    text-align: center; /* Alineación del texto al centro */
+    font-size: 30px;
+}
+.lobby-options-buttons button:hover {
+    background-color: rgba(194,51,41,1); /* Fondo blanco al pasar el cursor */
+    color: rgb(1,1,1); /* Texto oscuro al pasar el cursor */
+    box-shadow: 0px 5px 10px rgba(0, 0, 0, 0.25);
+    transform: translateY(-2px);
+}
+

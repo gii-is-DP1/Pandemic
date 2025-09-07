@@ -1,0 +1,349 @@
+/* infection indexes */
+.infectionIndexesWrapper{
+    position: fixed;
+    top: 9.8%;
+    left: 23.5%;
+    width: 18%;
+    height: 8%;
+    z-index: 1;
+}
+
+.infectionIndexes {
+    width: 100%;
+    height: 100%;
+    position: relative;
+}
+
+.infection {
+    background-image: url('frontend/public/IndicePropagacion.png');
+    background-size: 100% 100%;
+    width: 3.68vw;
+    height: 5.5vh;
+    position: absolute;
+    top: 10%;
+}
+
+#infection1 {
+    left: 4.5%;
+}
+
+#infection2 {
+    left: 28.5%;
+}
+
+#infection3 {
+    left: 52%;
+}
+
+#infection4 {
+    left: 76%;
+}
+
+
+/* outbreak indexes */
+#outbreakIndexes {
+    position: fixed;
+    top: 11vh;
+    left: 85vw;
+}
+
+#outbreak1 {
+    transform: translateY(112%);
+}
+#outbreak2 {
+    transform: translateY(224%);
+}
+#outbreak3 {
+    transform: translateY(336%);
+}
+#outbreak4 {
+    transform: translateY(448%);
+}
+
+.outbreak {
+    background-image: url('frontend/public/IndiceEpidemia.png');
+    background-size: 100% 100%;
+    margin-bottom: 0.75vh;
+    height: 6.5vh;
+    width: 4.55vw;
+}
+
+/* pawns */
+
+.pawn {
+    height: 5.95vh;
+    width: 2.96vw;
+    background-size: 100% 100%;
+    z-index: 1;
+}
+
+/* display of the pawns in a city */
+
+.brown { grid-row: 1; grid-column: 1; }
+.orange { grid-row: 3; grid-column: 1; }
+.pink { grid-row: 1; grid-column: 3; }
+.grey { grid-row: 3; grid-column: 3; }
+
+
+/* vaccines */
+
+.vaccine {
+    display: inline-block;
+    position: fixed;
+    top: 83.3vh;
+    height: 5.95vh;
+    width: 2.96vw;
+    background-size: 100% 100%;
+}
+
+#vaccineRed {
+    left: 79.2vw;
+    background-image: url('frontend/public/VacunaRoja.png');
+}
+
+#vaccineYellow {
+    left: 83.01vw;
+    background-image: url('frontend/public/VacunaAmarilla.png');
+}
+
+#vaccineBlue {
+    left: 86.82vw;
+    background-image: url('frontend/public/VacunaAzul.png');
+}
+
+/* cities */
+
+.city{
+    position: fixed;
+    width: 7.62vw;
+    height: 11vh;
+    background-size: 100% 100%;
+    display: grid;
+    grid-template-rows: repeat(3, 1fr); /* Tres filas iguales */
+    grid-template-columns: repeat(3, 1fr);
+    transform: translate(-25%, -25%);
+}
+
+.cityButton {
+    background: transparent;
+    border: none !important;
+    border-radius: 50%;
+    width: 3.68vw;
+    height: 5.5vh;
+    align-self: center;
+    justify-self: center;
+    padding: 0 !important;
+    position: fixed;
+    z-index: 2;
+}
+
+/*Display of the cities in the board*/
+
+.red:hover, .red:active, .red:focus {
+    background-image: url('frontend/public/cityButton-red.png');
+    background-size: 100% 100%;
+}
+
+#seattle { top: 24.5vh; left: 26.2vw;}
+#calgary { top: 19.5vh; left: 35.8vw; }
+#minneapolis { top: 25.85vh; left: 49.75vw; }
+#sanfrancisco { top: 39vh; left: 25.8vw; }
+#denver { top: 37.1vh; left: 40.1vw; }
+#losangeles { top: 52.5vh; left: 19.55vw; }
+#phoenix { top: 49.55vh; left: 32.35vw; }
+#dallas { top: 48.5vh; left: 44.2vw; }
+
+.blue:hover, .blue:active, .blue:focus {
+    background-image: url('frontend/public/cityButton-blue.png');
+    background-size: 100% 100%;
+}
+
+#indianapolis { top: 39.2vh; left: 54.05vw; }
+#toronto { top: 18.3vh; left: 64.25vw; }
+#montreal { top: 13.7vh; left: 73vw; }
+#boston { top: 22.2vh; left: 78.9vw; }
+#newyork { top: 30vh; left: 73.3vw; }
+#washington { top: 42vh; left: 71.8vw; }
+#chicago { top: 28.4vh; left: 59.6vw; }
+#atlanta { top: 47.8vh; left: 60.3vw; }
+
+.yellow:hover, .yellow:active, .yellow:focus {
+    background-image: url('frontend/public/cityButton-yellow.png');
+    background-size: 100% 100%;
+}
+
+#monterrey { top: 62.5vh; left: 39.55vw; }
+#guadalajara { top: 78.1vh; left: 37.3vw; }
+#mexicocity { top: 77.8vh; left: 47.8vw;}
+#havana { top: 71.55vh; left: 64.5vw; }
+#miami { top: 61.7vh; left: 71.15vw; }
+#tegucigalpa { top: 82.2vh; left: 59.7vw; }
+#santodomingo { top: 69.7vh; left: 80.4vw; }
+#neworleans { top: 62.4vh; left: 53.7vw; }
+
+/*Colocacion de los virus en las ciudades*/
+
+.city-viruses {
+    height: 2vh;
+    width: 4vw;
+    border: 1px solid black;
+    background-color: rgba(255, 255, 255, 0.2);
+    justify-self: center;
+    position: fixed;
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-start;
+    align-items: center;
+    z-index: 10;
+}
+
+#seattle-viruses, #calgary-viruses, #minneapolis-viruses,
+#sanfrancisco-viruses, #denver-viruses, #losangeles-viruses,
+#phoenix-viruses, #dallas-viruses, #indianapolis-viruses,
+#toronto-viruses, #montreal-viruses, #boston-viruses,
+#newyork-viruses, #washington-viruses, #chicago-viruses,
+#monterrey-viruses, #havana-viruses,
+#miami-viruses, #tegucigalpa-viruses, #neworleans-viruses{
+    bottom: 0;
+}
+
+#atlanta-viruses, #santodomingo-viruses, #mexicocity-viruses,
+#guadalajara-viruses{
+    top: 0;
+}
+
+/*Estilo de los virus*/
+
+.virus-unit{
+    height: 90%;
+    max-width: 30%;
+    width: 2vw;
+    margin-left: 2.5%;
+    z-index: 10;
+    background: transparent;
+    border: transparent;
+}
+
+.virus-unit:hover{
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 50%;
+}
+
+#virus-red{
+    background-image: url("frontend/public/RedVirus.png");
+    background-size: 100% 100%;
+}
+#virus-blue{
+    background-image: url("frontend/public/BlueVirus.png");
+    background-size: 100% 100%;
+}
+#virus-yellow{
+    background-image: url("frontend/public/YellowVirus.png");
+    background-size: 100% 100%;
+}
+
+/* Cards */
+.infection-cards-wrapper {
+    position: fixed;
+    left: 9%;
+    top: 9%;
+    height: 29.5%;
+    width: 15%;
+    z-index: 10;
+}
+
+.infection-cards {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+.infection-deck-container {
+    position: absolute;
+    height: 41%;
+    width: 84%;
+    top: 5%;
+    left: 7.5%;
+}
+
+.infection-cards-deck {
+    position: absolute;
+    height: 100%;
+    width: 100%;
+    top: 0;
+    left: 0;
+}
+
+.infection-deck-container img, .infection-cards-button { height: 100%; width: 100%; }
+
+.discarded-infection-card {
+    position: absolute;
+    bottom: 6.8%;
+    left: 7%;
+    width: 84%;
+    height: 41%;
+    border-radius: 10px;
+}
+.discarded-infection-card img { height: 100%; width: 100%; }
+
+.playable-cards-wrapper {
+    position: fixed;
+    left: 9%;
+    bottom: 9%;
+    height: 22.1%;
+    width: 20%;
+    z-index: 10;
+}
+
+.playable-cards {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+.playable-deck-container {
+    position: absolute;
+    height: 85%;
+    width: 41%;
+    top: 7%;
+    left: 6%;
+}
+
+.playable-cards-deck{
+    position: absolute;
+    height: 100%;
+    width: 100%;
+    top: 0;
+    left: 0;
+}
+
+.playable-deck-container img, .playable-cards-button { height: 100%; width: 100%; }
+
+.discarded-player-card {
+    position: absolute;
+    height: 85%;
+    width: 41%;
+    top: 7%;
+    left: 52%;
+    border-radius: 10px;
+}
+
+.discarded-player-card img { height: 100%; width: 100%; }
+
+.infection-cards-button, .playable-cards-button {
+    position: absolute;
+    border-radius: 10px;
+    border: none;
+    background: none;
+}
+
+.infection-cards-button:hover, .infection-cards-button:active {
+    background: rgba(57, 144, 93, 0.5);
+    transform: scale(1.05);
+}
+
+.playable-cards-button:hover, .playable-cards-button:active {
+    background: rgba(59, 128, 178, 0.3);
+    transform: scale(1.05);
+}
+

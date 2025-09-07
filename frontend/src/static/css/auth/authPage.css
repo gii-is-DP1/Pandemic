@@ -1,0 +1,223 @@
+.auth-page-container {
+  height: 100%;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+  align-items: center;
+}
+
+.auth-form-container{
+    max-height: 800px;
+    max-width: 500px;
+    height: 90%;
+    width: 90%;
+}
+
+.auth-page-container h1 {
+  text-align: center;
+  font-size: 5em;
+}
+
+.options-row {
+  display: flex;
+  justify-content: space-evenly;
+  align-items: center;
+  width: 100%;
+  margin-top: 30px;
+}
+
+@media screen and (max-width: 768px) {
+  .options-row {
+    flex-direction: column;
+    margin-top: 0;
+  }
+
+  .options-row button{
+    margin: 10px 0;
+  }
+}
+
+.custom-input option {
+}
+
+/* register and login links */
+.register-link, .login-link {
+    display: flex;
+    flex-direction: row;
+    margin-top: 5vh;
+    font-size: smaller;
+    color: #595959;
+}
+.register-link a, .login-link a {
+    margin-left: 1vw;
+    text-decoration: none;
+    color: #808080;
+}
+
+/* tamaños */
+.login-container {
+    margin-top: 5vh;
+    width: 50vw;
+    height: 75vh;
+    min-height: 500px;
+}
+.logout-container {
+    margin-top: 5vh;
+    width: 50vw;
+    height: 40vh;
+    min-height: 350px;
+}
+.register-container {
+    margin-top: 10vh;
+    width: 50vw; /* Ajusta el ancho */
+    height: 75vh; /* Ajusta la altura */
+    min-height: 500px;
+}
+
+/* recuadro animado */
+.home-page-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: -1;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #000; /* Fondo negro para los bordes */
+}
+
+.home-background-image {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw; /* Ancho completo de la pantalla */
+    height: 100vh; /* Altura completa de la pantalla */
+    object-position: center; /* Centra la imagen */
+    z-index: -1; /* Coloca la imagen detrás del contenido */
+    background-color: #000; /* Color de fondo en caso de que haya espacio vacío */
+}
+
+.home-hero-div {
+    color: white;
+    position: relative;
+    background: rgba(0, 0, 0, 0.3);
+    padding: 2rem;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+.home-hero-div::before{
+    content: "";
+    position: absolute;
+    top: -50%;
+    left:-50%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(0deg,transparent,transparent,#c42323,#c42323,#c42323);
+    z-index: 1;
+    transform-origin: bottom right;
+    animation: animate 6s linear infinite;
+}
+.home-hero-div::after{
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(0deg,transparent,transparent,#c42323,#c42323,#c42323);
+    z-index: 1;
+    transform-origin: bottom right;
+    animation: animate 6s linear infinite;
+    animation-delay: -3s;
+}
+.home-border-line{
+    position: absolute;
+    top: 0;
+    inset: 0;
+}
+.home-border-line::before{
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(0deg,transparent,transparent,#ffc107,#ffc107,#ffc107);
+    z-index: 1;
+    transform-origin: bottom right;
+    animation: animate 6s linear infinite;
+    animation-delay: -1.5s;
+}
+.home-border-line::after{
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -73%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(0deg,transparent,transparent,#ffc107,#ffc107,#ffc107);
+    z-index: 1;
+    transform-origin: bottom right;
+    animation: animate 6s linear infinite;
+    animation-delay: -4.5s;
+}
+@keyframes animate {
+    0%{
+        transform: rotate(0deg);
+    }
+    100%{
+        transform: rotate(360deg);
+    }
+}
+.home-hero-div::before,
+.home-hero-div::after,
+.home-border-line::before,
+.home-border-line::after {
+    animation-duration: 7s; /* Aumenta la duración de la animación */
+}
+
+.home-hero-div .home-button-container {
+    position: absolute;
+    inset: 4px;
+    background: #222;
+    padding: 50px 40px; /* Ajusta el padding */
+    border-radius: 10px;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Estilo de botones */
+.home-hero-div button, .home-hero-div .cancel-link {
+    margin: 30px 1.5rem 1.5rem;
+    cursor: pointer;
+    width: 220px;
+    height: 55px;
+    padding: 10px 20px;
+    background-color: rgb(225, 193, 47);
+    color: black;
+    border: none;
+    border-radius: 20px;
+    text-align: center;
+    font-size: 1.2rem;
+    font-weight: bold;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
+    transition: all 0.3s ease;
+}
+
+.home-hero-div button:hover {
+    background-color: rgba(194, 51, 41, 0.9);
+    color: white;
+    box-shadow: 0 5px 10px rgba(0, 0, 0, 0.25);
+    transform: translateY(-2px);
+}

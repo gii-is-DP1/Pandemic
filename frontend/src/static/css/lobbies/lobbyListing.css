@@ -1,0 +1,56 @@
+.lobby-listing-content {
+    display: block;
+    height: 100%;
+    margin-top: 10vh;
+    width: 75vw;
+    color: white;
+}
+
+.lobby-listing-content h1 {
+    font-size: 7vh !important;
+    margin-bottom: 7vh;
+}
+
+.lobby-listing-content thead th {
+    padding: 3vh 1vw 4vh 1vw;
+    background-color: rgba(255,255,255,0.78);
+    border: none;
+    color: black;
+    font-size: 4vh !important;
+}
+
+.lobby-listing-content thead #lobby-name-column {
+    width: 35% !important;
+}
+
+.lobby-listing-content tbody td {
+    line-height: 0;
+    padding: 4.5vh 0 1vh 0;
+    background-color: rgba(255,255,255,0.75);
+    border: none;
+    color: black;
+}
+
+.lobby-listing-content tbody .join-lobby-column {
+    padding: 2vh 0 2vh 0 !important;
+}
+
+.lobby-listing-content tbody .join-lobby-button {
+    line-height: 0 !important; /* centramos el texto */
+    /* forma del boton */
+    height: 40px;
+    padding:15px;
+    /* colores del botón */
+    font-size: 25px !important;
+    color: #575757;
+    border: 1.5px solid #575757;
+    border-radius: 10px;
+}
+
+/* colores del botón al interaccionar con él */
+.lobby-listing-content tbody .join-lobby-button:hover, .lobby-listing-content tbody .join-lobby-button:focus,
+.lobby-listing-content tbody .join-lobby-button:active {
+    background-color: #fbbb3e;
+    color: black;
+    border: 1px solid #fbbb3e;
+}

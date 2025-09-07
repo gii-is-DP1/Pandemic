@@ -1,0 +1,17 @@
+@startuml
+
+!theme toy
+
+exception BadRequestException
+
+ActionController -- BadRequestException
+AchievementRestController -- BadRequestException
+CardService -- BadRequestException
+ActionService -- BadRequestException
+CityVirusService -- BadRequestException
+FriendRequestService -- BadRequestException
+InvitationMessageService -- BadRequestException
+UserService -- BadRequestException
+
+
+@enduml

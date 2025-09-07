@@ -1,0 +1,157 @@
+/* Fondo oscuro y estilos generales para el componente específico */
+.in-progress-admin {
+    color: #fff; /* Texto blanco */
+    min-height: 100vh; /* Ocupa toda la altura del viewport */
+    margin: 0; /* Sin márgenes */
+    display: flex;
+    flex-direction: column; /* Asegura que los hijos estén en columnas */
+    align-items: center; /* Centra el contenido horizontalmente */
+    box-sizing: border-box; /* Incluye el padding en el tamaño total */
+    font-family: "Roboto", sans-serif;
+}
+
+/* Estilo del contenedor interno */
+.in-progress-container {
+    width: 80%;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem; /* Espacio entre los elementos */
+}
+
+/* Título */
+.title {
+    font-size: 2rem;
+    font-weight: bold;
+    text-align: center;
+    margin-bottom: 1rem;
+}
+
+/* Estilos para el selector de tamaño de página */
+.page-size-container {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end; /* Alineado al final */
+    gap: 0.5rem;
+}
+
+.page-size-label {
+    font-size: 1rem;
+    font-weight: 500;
+}
+
+.page-size-select {
+    background-color: #2e2e3d; /* Fondo oscuro */
+    color: #fff; /* Texto blanco */
+    border: 1px solid #444; /* Borde gris oscuro */
+    border-radius: 5px;
+    padding: 0.5rem;
+    font-size: 1rem;
+    outline: none;
+    cursor: pointer;
+}
+
+.page-size-select:hover {
+    background-color: #444; /* Cambia el color al pasar el cursor */
+}
+.modern-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0; /* Controlar separación entre celdas */
+    background-color: #2e2e3d; /* Fondo oscuro para la tabla */
+    color: #fff;
+    border-radius: 10px; /* Bordes redondeados de la tabla */
+    overflow: hidden;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); /* Sombra para destacar la tabla */
+}
+
+.modern-table th {
+    background-color: #3e3e4d; /* Fondo ligeramente más claro */
+    color: #bbb; /* Texto más suave */
+    text-transform: uppercase; /* Texto en mayúsculas */
+    font-size: 0.9rem;
+    font-weight: 600;
+    padding: 1rem;
+    text-align: left;
+    border-bottom: 2px solid #444; /* Línea inferior */
+}
+
+.modern-table td {
+    font-size: 1rem;
+    vertical-align: middle;
+}
+
+/* Filas alternas */
+.modern-table tr:nth-child(odd) td {
+    background-color: #d6deeb;
+}
+
+/* Hover en filas */
+.modern-table tr:hover td {
+    background-color: #e9ecef; /* Resaltar fila al pasar el cursor */
+    transition: background-color 0.3s ease;
+}
+
+/* Última fila sin borde */
+.modern-table tr:last-child td {
+    border-bottom: none;
+}
+
+
+/* Mensaje de juegos no encontrados */
+.no-games-message {
+    font-size: 1.2rem;
+    font-style: italic;
+    text-align: center;
+    margin-top: 2rem;
+}
+
+/* column wides */
+.inprogress-name-button { width: 22vw; }
+.inprogress-difficulty-button { width: 15vw; }
+.inprogress-players-button { width: 30vw; }
+.inprogress-duration-button { width: 15vw; }
+.watchgame-button-column { width: 11vw; }
+
+/* spectator mode button */
+.watchgame-button a {
+    /* forma del boton */
+    display: block;
+    height: 4vh;
+    width: 10vw;
+    /* colores del botón */
+    color: #575757;
+    border: 1.5px solid #575757;
+    border-radius: 10px;
+    /* texto */
+    line-height: 0;
+    font-family: 'Low Gun Screen';
+    font-size: 1.75rem !important;
+    letter-spacing: 0.1rem;
+    text-decoration: none;
+    text-align: center;
+    padding: 1.5vh 0 2vh 0;
+}
+
+/* colores del botón al interaccionar con él */
+.watchgame-button a:hover, .watchgame-button a:focus,
+.watchgame-button a:active {
+    background-color: #fbbb3e;
+    color: black;
+    border: 1px solid #fbbb3e;
+}
+
+/* Match background */
+.inprogress-bg-photo {
+    /* establecemos una foto de fondo */
+    background: url('../../images/PandemicFondoHome.gif');
+    background-size: 100%;
+    height: 100vh;
+}
+
+.inprogress-bg-color {
+    height: 100vh;
+    width: 100vw;
+    background: rgba(6, 8, 34, 0.85);
+    padding-top: 5vh;
+}

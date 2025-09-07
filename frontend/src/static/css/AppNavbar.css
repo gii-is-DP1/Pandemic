@@ -1,0 +1,147 @@
+@font-face {
+    font-family: 'Helvetica Neue';
+    src: url('frontend/src/static/fonts/HelveticaNeueCondensedBlack.ttf');
+}
+
+@font-face {
+    font-family: 'Low Gun Screen';
+    src: url('frontend/src/static/fonts/lgsb.ttf');
+}
+
+.notification-dot {
+    color: red;
+    font-weight: bold;
+    margin-left: 5px;
+    font-size: 18px;
+    opacity: 0;
+    transform: scale(0);
+    transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.notification-dot.visible {
+    opacity: 1;
+    transform: scale(1.5);
+    animation: blink 1.5s ease-in-out 3;
+}
+
+@keyframes blink {
+    0%, 100% {
+        opacity: 1;
+        transform: scale(1.5);
+    }
+    50% {
+        opacity: 0.5;
+        transform: scale(1);
+    }
+}
+
+.Pandemic {
+}
+.settings-container {
+    position: relative;
+    margin-right: 10px; /* Ajusta la distancia del extremo derecho */
+}
+
+.settings-button {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 1.5rem;
+    cursor: pointer;
+    transition: color 0.3s ease;
+}
+
+.settings-button:hover {
+    color: #ccc;
+}
+
+.settings-menu {
+    position: absolute;
+    top: 50px; /* Ajusta según el diseño */
+    right: 0; /* Alinea el menú al extremo derecho */
+    background-color: #222;
+    border: 1px solid #444;
+    border-radius: 5px;
+    padding: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+    z-index: 1000;
+}
+
+.music-toggle-button {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 1.5rem;
+    cursor: pointer;
+    transition: color 0.3s ease;
+}
+
+.music-toggle-button:hover {
+    color: #ccc;
+}
+
+
+.navbar {
+    background-color: rgba(1, 1, 1, 0.8) !important;
+    display: flex;
+    align-items: center;
+    height: 7vh;
+    min-height: 50px;
+}
+
+.navbar .nav-link {
+    /* texto */
+    font-size: 1.75rem;
+    text-align: center;
+    color: white;
+    text-decoration: none;
+    /* posicion + animaciones */
+    position: relative;
+    transition: color 0.25s;
+    z-index: 1 !important;
+    display: flex;
+    /* forma */
+    width: 2vw;
+    max-width: 30px;
+    height: 5vh;
+    min-width: 50px;
+    margin: 1vh 0.5vw 1vh 0.5vw;
+    padding: 1vh 1vw 1vh 1vw;
+}
+
+.nav-item a, .nav-item a svg {
+    width: 100% !important;
+    height: 100%;
+}
+
+.navbar .nav-link::after {
+    position: absolute;
+    content: "";
+    inset: 0;
+    background-color: #fefefe;
+    scale: 1 0;
+    transition: 0.45s;
+    z-index: -1;
+}
+
+.navbar .nav-link:hover {
+    color: black; /* Cambia el color del texto a negro */
+    z-index: 2 !important;
+}
+
+.navbar .nav-link:hover::after {
+    scale: 1 1;
+}
+
+
+
+.navbar-brand{
+    margin-bottom: 0.7%;
+}
+
+.return-to-game {
+    color: #d3ff9c !important;
+}
+.return-to-game:hover, .return-to-game:active {
+    color: #77af26 !important;
+}

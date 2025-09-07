@@ -1,0 +1,48 @@
+@startuml
+
+!theme toy
+top to bottom direction
+
+class BaseEntity {
+  + BaseEntity():
+  # id: Integer
+  + equals(Object): boolean
+  # canEqual(Object): boolean
+  + hashCode(): int
+   id: Integer
+   new: boolean
+}
+class NamedEntity {
+  + NamedEntity():
+  - name: String
+  + toString(): String
+   name: String
+}
+
+class BoardGraph
+enum Colour
+enum Difficulty
+enum Metric
+enum Phase
+enum RequestStatus
+enum StatusGame
+enum TurnStage
+enum Type
+
+Ability               --^  BaseEntity
+Achievement           --^  NamedEntity
+Authorities           --^  BaseEntity
+Card                  --^  BaseEntity
+Character             --^  NamedEntity
+ChatMessage           --^  BaseEntity
+City                  --^  BaseEntity
+CityVirus             --^  BaseEntity
+FriendRequest         --^  BaseEntity
+Game                  --^  BaseEntity
+InvitationMessage     --^  BaseEntity
+NamedEntity           --^  BaseEntity
+Person                --^  BaseEntity
+User                  --^  BaseEntity
+Virus                 --^  BaseEntity
+MoveCityRequest       --^  BaseEntity
+@enduml

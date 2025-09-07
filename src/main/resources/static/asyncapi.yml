@@ -1,0 +1,89 @@
+asyncapi: '2.0.0'
+info:
+  title: WebSocket API
+  version: '1.0.0'
+  description: Documentation for WebSocket endpoints
+  contact:
+    name: Your Name
+    email: your.email@example.com
+servers:
+  production:
+    url: wss://localhost:8080/ws
+    protocol: wss
+    description: Production server
+  development:
+    url: ws://localhost:8080/ws
+    protocol: ws
+    description: Development server
+channels:
+  /topic/match/{gameId}:
+    description: Channel for a specific match in progress
+    parameters:
+      gameId:
+        description: ID of the match
+        schema:
+          type: integer
+    subscribe:
+      summary: Subscribe to a specific match
+      operationId: subscribeToMatch
+      message:
+        contentType: application/json
+        payload:
+          type: object
+          properties:
+            gameId:
+              type: integer
+              description: ID of the match
+  /topic/lobby/{gameId}:
+    description: Channel for a specific lobby
+    parameters:
+      gameId:
+        description: ID of the lobby
+        schema:
+          type: integer
+    subscribe:
+      summary: Subscribe to a specific lobby
+      operationId: subscribeToLobby
+      message:
+        contentType: application/json
+        payload:
+          type: object
+          properties:
+            gameId:
+              type: integer
+              description: ID of the lobby
+  /topic/lobby/{codeLobby}:
+    description: Channel for a specific private lobby
+    parameters:
+      codeLobby:
+        description: Code of the private lobby
+        schema:
+          type: string
+    subscribe:
+      summary: Subscribe to a specific private lobby
+      operationId: subscribeToPrivateLobby
+      message:
+        contentType: application/json
+        payload:
+          type: object
+          properties:
+            codeLobby:
+              type: string
+              description: Code of the private lobby
+components:
+  schemas:
+    Game:
+      type: object
+      properties:
+        id:
+          type: integer
+    GameDTO:
+      type: object
+      properties:
+        id:
+          type: integer
+    LobbyDTO:
+      type: object
+      properties:
+        id:
+          type: integer
